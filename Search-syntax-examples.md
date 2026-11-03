@@ -1,0 +1,265 @@
+Dismas has two searches, and both understand the same syntax:
+
+- the **album search**, at the top of the Albums, Tracks and Works pages, which looks through the music folders;
+- the **playlist search**, in the playlist pane, which looks through the playlist that's open.
+
+Ctrl+F goes to the search of the part of the window you're in. Typing words is enough for most searches. This page shows what else you can type. Dismas lists every field too: open the main menu and choose **Search Syntax**.
+
+> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words.
+
+## Plain words
+
+| Search | Finds |
+|---|---|
+| `abba arrival` | tracks with both words somewhere in their tags |
+| `bjork` | Björk. Case and accents don't matter, so `dvorak` finds Dvořák too |
+| `"dancing queen"` | the two words next to each other, in that order |
+| `brahms karajan` | Brahms conducted by Karajan: words are looked for in every tag, not just the title, the artist and the album |
+| `cash -live` | Johnny Cash, leaving out the tracks with "live" in their tags |
+
+Plain words also match inside longer words: `bach` finds Offenbach, and `live` finds "Oliver". The fields and flags below are for searches that need to be exact, such as `-is:live` to leave out live recordings.
+
+## Looking in one field
+
+Put the name of a field and a colon before a word to look for it only there.
+
+| Search | Finds |
+|---|---|
+| `artist:queen` | tracks whose artist has "queen" in it, but not ABBA's "Dancing Queen", which `queen` alone finds |
+| `title:"killer queen"` | a phrase in the title |
+| `album:rumours` | the tracks of an album |
+| `genre:rock` | every genre with "rock" in it: Rock, Hard Rock, Folk Rock |
+| `genre:=rock` | only the genre Rock: `=` takes the whole value |
+| `composer:bach` | J. S. Bach, but also C. P. E. Bach and Offenbach |
+| `composer:="johann sebastian bach"` | only J. S. Bach |
+| `lyricist:taupin` | the songs whose words Bernie Taupin wrote |
+| `label:"harmonia mundi"` | the releases of a record label |
+| `releasetype:live` | the tracks of live albums, as MusicBrainz types them; also `releasetype:compilation` |
+| `media:vinyl` | tracks from a vinyl release, as MusicBrainz names the medium |
+| `format:flac` | FLAC files; also `format:mp3`, `format:opus`, `format:vorbis`, and `format:mpeg-4` for M4A files |
+
+Field names are in English, whatever the language Dismas is in, and their case doesn't matter: `Composer:Bach` works too.
+
+## Numbers, lengths and ranges
+
+| Search | Finds |
+|---|---|
+| `year:1977` | tracks from 1977 |
+| `year:1970..1979` | the seventies: a range includes both ends |
+| `year:<1960` | before 1960; `<=`, `>` and `>=` work too |
+| `year:2000..` | 2000 and later; `year:..1999` is 1999 and earlier |
+| `length:>10min` | tracks longer than 10 minutes |
+| `length:3:00..4:00` | tracks of 3 to 4 minutes |
+| `length:<90s` | tracks shorter than a minute and a half |
+| `length:>1h` | tracks over an hour, such as a whole concert in one file |
+| `track:1` | the first track of each disc |
+| `disc:2` | the tracks on the second disc of each album |
+| `bitdepth:24 samplerate:>=96000` | high-resolution files |
+| `channels:>2` | surround sound |
+| `bitrate:<192` | files below 192 kbps |
+
+The year is when a track was recorded, or else when it was first released, so `year:<1960` finds old recordings even when the album is a reissue from last year.
+
+Lengths take `s`, `min` and `h`, as in `90s`, `5min` and `1h30min`, or minutes and seconds, as in `3:30`. Not `m`, which means months in dates: `length:5m` is a mistake.
+
+## Dates
+
+These fields take dates: `recorded:` (when it was recorded), `original:` (when it was first released), `released:` (when this release came out), `added:` (when it was added to the library), `played:` (when you last listened to it) and `favorited:` (when you marked it with the heart). A date is a year, a month or a day.
+
+| Search | Finds |
+|---|---|
+| `released:2026` | releases from 2026 |
+| `released:2026-10` | releases from October 2026 |
+| `recorded:1950..1959` | recordings made in the fifties |
+| `original:<1970` | music first released before 1970 |
+| `added:2026-10-31` | tracks added to the library on that day |
+
+A date can also count back from now, in days (`d`), weeks (`w`), months (`m`) or years (`y`). On its own, it means "since then".
+
+| Search | Finds |
+|---|---|
+| `added:-30d` | tracks added in the last 30 days |
+| `released:-1y` | releases from the last year |
+| `added:<-1y` | tracks added more than a year ago |
+| `played:-30d..-7d` | tracks last heard between 30 and 7 days ago |
+
+## Leaving out, OR, and parentheses
+
+| Search | Finds |
+|---|---|
+| `-is:live` | everything but live recordings |
+| `NOT genre:christmas` | the same as `-genre:christmas` |
+| `beatles OR kinks` | either |
+| `(beatles OR kinks) year:1966` | either, in 1966. Without the parentheses, `beatles OR kinks year:1966` means The Beatles, or The Kinks in 1966 |
+| `composer:(bach OR handel)` | a field before parentheses applies to each word in them |
+| `-(genre:christmas OR title:christmas)` | leaves out Christmas music |
+| `genre:!=pop` | everything but the genre Pop, the same as `-genre:=pop` |
+
+Words next to each other must all match, so there's no need to type `AND` between them, though it works. `OR` and `NOT` only work in capitals: in lowercase they're words to look for, like any other.
+
+## Whether a track has a value: `has:`
+
+| Search | Finds |
+|---|---|
+| `-has:genre` | tracks without a genre, which is handy for tidying up tags |
+| `-has:year` | tracks without a date |
+| `-has:mbid` | tracks without the MusicBrainz IDs that Picard and other taggers write |
+| `-has:albumartist` | tracks without an album artist |
+| `has:lyricist` | tracks that name who wrote their words |
+
+A field that a track has no value for doesn't match, and `-` turns that around: `year:<2000` leaves out tracks without a year, while `-year:<2000` includes them, along with those from 2000 on.
+
+## Flags: `is:`
+
+| Search | Finds |
+|---|---|
+| `is:favorite` | tracks marked with the heart |
+| `is:favorite-album` | tracks of the albums marked with the heart |
+| `is:favorite-work` | tracks of the works marked with the heart, or of their marked recordings |
+| `is:live` | live recordings |
+| `is:lossless` | files in a lossless format, such as FLAC; `-is:lossless` finds the others |
+| `is:movement` | movements of a larger work |
+| `is:arrangement` | arrangements of another work |
+| `is:partial` | recordings of part of a work |
+| `is:missing` | in the playlist search, tracks whose files are gone |
+
+## What you've listened to
+
+| Search | Finds |
+|---|---|
+| `plays:0` | tracks you've never played |
+| `plays:>=10` | tracks you've played 10 times or more |
+| `played:-7d` | tracks you've heard in the last week |
+| `-played:-1y` | tracks you haven't heard in the last year, including those never played |
+| `added:-30d plays:0` | tracks added in the last 30 days that you haven't heard yet |
+| `plays:3.. played:<-61d` | the tracks that Not Heard Lately picks from: played 3 times or more, and last heard over 61 days ago |
+| `favorited:2026` | tracks marked with the heart in 2026 |
+
+`played:` is the last time you listened to a track for 30 seconds or more. These fields come from the play history, which you can stop keeping, or clear, in Preferences.
+
+## Classical music
+
+Many of these need the tags that Picard writes from MusicBrainz. `form:` and the other names of a work also need the [Work Hierarchy](https://github.com/dachshund7/work-hierarchy) plugin for Picard.
+
+| Search | Finds |
+|---|---|
+| `catalogue:bwv1047` | Bach's Brandenburg Concerto No. 2. Spaces and dots don't matter, so `catalogue:"BWV 1047"` is the same |
+| `catalogue:bwv1046..1051` | all six Brandenburg Concertos |
+| `catalogue:bwv` | every work with a BWV number |
+| `composer:beethoven catalogue:op27` | both sonatas of Beethoven's op. 27, no. 1 and no. 2 |
+| `catalogue:k525` | Mozart's Eine kleine Nachtmusik; `catalogue:kv525` is the same |
+| `catalogue:zwv` | the works of Jan Dismas Zelenka, whom Dismas is named after |
+| `form:cantata` | cantatas; also `form:symphony`, `form:opera` and other kinds of work |
+| `work:trout` | Schubert's "Forellenquintett", found by its English name with the plugin |
+| `movement:adagio` | movements with "adagio" in their name |
+| `conductor:karajan composer:brahms` | Brahms conducted by Karajan |
+| `ensemble:"berliner philharmoniker"` | an orchestra, a choir or another group |
+| `soloist:rostropovich` | a soloist or another player |
+| `performer:="mstislav rostropovich"` | a performer by their whole name; the role after it, as in "Mstislav Rostropovich (cello)", is left aside |
+| `composer:bach role:cello` | Bach with a cellist |
+| `people:britten` | Britten as anyone credited: the composer, the conductor or the pianist |
+| `composer:bach is:arrangement` | arrangements of works by Bach |
+| `composer:beethoven recorded:<1960` | recordings of Beethoven made before 1960 |
+
+`catalogue:` knows these catalogues: anh, b, bb, buxwv, bwv, cw, d, fp, fwv, gwv, h, hob, hwv, jw, k (or kv), l, lwv, m, mwv, op, rv, s, sv, swv, sz, trv, twv, w, wab, wd, woo, wq, z and zwv. It reads the numbers from the names of the works and the titles of the tracks, where MusicBrainz keeps them. A catalogue number also works as a plain word: `bwv1047`.
+
+## Folders: `path:`
+
+| Search | Finds |
+|---|---|
+| `path:downloads` | tracks in a folder whose name starts with "downloads", wherever it is |
+| `path:"new albums/2026"` | tracks in a folder "2026" inside a folder "New Albums" |
+| `path:/media/usb` | tracks whose path starts with `/media/usb` |
+| `path:~/music/new` | tracks in a folder "new" in the Music folder in your home folder |
+
+`path:` looks for names from their start: `path:loads` doesn't find "Downloads".
+
+## What the album search shows
+
+- On the **Albums** page, an album shows when any of its tracks matches, and playing or adding it takes the whole album.
+- On the **Tracks** page, the same albums show how many of their tracks match, and playing or adding one takes only those tracks.
+- On the **Works** page, the works show with the recordings that match.
+
+So on the Albums page, `-is:live` still shows an album with one studio track among live ones. To leave out live albums, search for `-releasetype:live`.
+
+In the playlist pane, the button next to the search plays only the tracks it found, in place of the queue, and the toast that follows has an Undo.
+
+## When a search has a mistake
+
+A search with a mistake finds nothing, and a line under the search box says what's wrong:
+
+| Search | What the line says |
+|---|---|
+| `year:abc` | year: takes a number, e.g. year:1965 or year:1960..1969 |
+| `length:5m` | length: takes a length, e.g. length:3:30 or length:>10min |
+| `year:1990..1980 rock` | A range goes from the smaller value to the larger one |
+| `is:loved` | is:loved isn't known; is: takes favorite, favorite-album, … |
+
+A word before a colon that isn't the name of a field is looked for as text, so `Re: Bach` works. When it's close to a field's name, as in `composr:bach`, the line asks whether you meant `composer:`.
+
+Something unfinished at the end of the search, such as `composer:` or `beatles OR`, is ignored while you type. A range at the end that goes the wrong way isn't a mistake either: `year:1990..1` is read as `year:1990..`, as it's on its way to `year:1990..1999`. That's why the range in the table above is followed by another word.
+
+## In short
+
+| Syntax | Meaning |
+|---|---|
+| `word` | the word is somewhere in the tags |
+| `"two words"` | the words next to each other |
+| `-word`, `NOT word` | leaves out what it finds |
+| `a OR b` | either; words next to each other must all match |
+| `(a OR b) c` | parentheses group terms |
+| `field:word` | the field has the word in it |
+| `field:=value` | the field is that whole value |
+| `field:!=value` | the field isn't that value |
+| `field:<n`, `<=`, `>`, `>=` | compares numbers, lengths and dates |
+| `field:a..b`, `a..`, `..b` | a range, which includes its ends |
+| `field:(a OR b)` | the field applies to each word in the parentheses |
+| `has:field` | the track has a value for the field |
+| `is:flag` | the track has the flag |
+
+The fields:
+
+| Field | What it looks at |
+|---|---|
+| `title` | the title |
+| `artist` | the artist |
+| `albumartist` | the album artist |
+| `album` | the album, or its folder |
+| `composer` | the composers |
+| `lyricist` | the lyricists |
+| `arranger` | the arrangers |
+| `performer` | the performers, with their roles, and the conductors |
+| `conductor` | the conductors |
+| `ensemble` | the orchestras, choirs and other groups |
+| `soloist` | the soloists and other players |
+| `role` | what the performers play or sing, such as piano |
+| `people` | anyone credited, but not the titles |
+| `work` | the work, at every level, with its other names |
+| `movement` | the movement |
+| `collection` | the collection the work is in |
+| `form` | the kind of work, such as cantata or symphony |
+| `catalogue` | a catalogue number of the work, such as bwv1047, or a range: bwv1046..1051 |
+| `genre` | the genre |
+| `grouping` | the grouping |
+| `label` | the record label |
+| `catno` | the catalogue number of the release |
+| `releasetype` | the kind of release, such as live or compilation |
+| `media` | the medium, such as CD or vinyl |
+| `format` | the file format, such as FLAC |
+| `mbid` | a MusicBrainz ID |
+| `path` | the folders and the file, from the start of a name, or of the whole path |
+| `year` | the year it was recorded, or else first released |
+| `disc` | the disc number |
+| `track` | the track number |
+| `recorded` | when it was recorded |
+| `original` | when it was first released |
+| `released` | when this release came out |
+| `length` | how long it is, such as >10min or 3:00..5:00 |
+| `samplerate` | the sample rate, in Hz |
+| `bitdepth` | the bit depth |
+| `bitrate` | the bitrate, in kbps |
+| `channels` | the number of channels |
+| `added` | when it was added to the library |
+| `plays` | how many times it was played, all time |
+| `played` | when it was last listened to, for 30 seconds or more |
+| `favorited` | when it was marked with the heart |
