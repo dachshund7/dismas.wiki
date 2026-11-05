@@ -1,6 +1,6 @@
 Dismas has two searches, and both understand the same syntax:
 
-- the **album search**, at the top of the Albums, Tracks and Works pages, which looks through the music folders;
+- the **album search**, at the top of the Albums and Works pages, which looks through the music folders;
 - the **playlist search**, in the playlist pane, which looks through the playlist that's open.
 
 Ctrl+F goes to the search of the part of the window you're in. Typing words is enough for most searches. This page shows what else you can type. Dismas lists every field too: open the main menu and choose **Search Syntax**.
@@ -33,6 +33,7 @@ Put the name of a field and a colon before a word to look for it only there.
 | `composer:bach` | J. S. Bach, but also C. P. E. Bach and Offenbach |
 | `composer:="johann sebastian bach"` | only J. S. Bach |
 | `lyricist:taupin` | the songs whose words Bernie Taupin wrote |
+| `performer:"fleetwood mac"` | a band or another artist, as the Performers list shows them |
 | `label:"harmonia mundi"` | the releases of a record label |
 | `releasetype:live` | the tracks of live albums, as MusicBrainz types them; also `releasetype:compilation` |
 | `media:vinyl` | tracks from a vinyl release, as MusicBrainz names the medium |
@@ -176,8 +177,7 @@ Many of these need the tags that Picard writes from MusicBrainz. `form:` and the
 
 ## What the album search shows
 
-- On the **Albums** page, an album shows when any of its tracks matches, and playing or adding it takes the whole album.
-- On the **Tracks** page, the same albums show how many of their tracks match, and playing or adding one takes only those tracks.
+- On the **Albums** page, an album shows when any of its tracks matches, and if only some do, its cover says how many. Playing or adding it takes the whole album, or only those tracks while the **Tracks** toggle beside the Sort button is on (Ctrl+T).
 - On the **Works** page, the works show with the recordings that match.
 
 So on the Albums page, `-is:live` still shows an album with one studio track among live ones. To leave out live albums, search for `-releasetype:live`.
@@ -228,7 +228,7 @@ The fields:
 | `composer` | the composers |
 | `lyricist` | the lyricists |
 | `arranger` | the arrangers |
-| `performer` | the performers, with their roles, and the conductors |
+| `performer` | the performers, with their roles, the conductors and the artists |
 | `conductor` | the conductors |
 | `ensemble` | the orchestras, choirs and other groups |
 | `soloist` | the soloists and other players |
