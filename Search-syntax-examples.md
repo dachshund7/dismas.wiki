@@ -140,7 +140,7 @@ A field that a track has no value for doesn't match, and `-` turns that around: 
 
 ## Classical music
 
-Many of these need the tags that Picard writes from MusicBrainz. `form:` and the other names of a work also need the [Work Hierarchy](https://github.com/dachshund7/work-hierarchy) plugin for Picard.
+Many of these need the tags that Picard writes from MusicBrainz, with the [settings](Picard-settings) they need turned on. `form:` and the other names of a work also need the [Work Hierarchy](https://github.com/dachshund7/work-hierarchy) plugin for Picard.
 
 | Search | Finds |
 |---|---|
