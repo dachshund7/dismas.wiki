@@ -5,7 +5,7 @@ Dismas has two searches, and both understand the same syntax:
 
 Ctrl+F goes to the search of the part of the window you're in. Typing words is enough for most searches. This page shows what else you can type. Dismas lists every field too: open the main menu and choose **Search Syntax**.
 
-> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words.
+> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words. A month or a day in `year:`, as in `year:1965-03`, comes with 2026.12.
 
 ## Plain words
 
@@ -45,10 +45,8 @@ Field names are in English, whatever the language Dismas is in, and their case d
 
 | Search | Finds |
 |---|---|
-| `year:1977` | tracks from 1977 |
-| `year:1970..1979` | the seventies: a range includes both ends |
-| `year:<1960` | before 1960; `<=`, `>` and `>=` work too |
-| `year:2000..` | 2000 and later; `year:..1999` is 1999 and earlier |
+| `track:1..3` | the first three tracks of each disc: a range includes both ends |
+| `track:>10` | the tracks after the tenth; `<`, `<=` and `>=` work too |
 | `length:>10min` | tracks longer than 10 minutes |
 | `length:3:00..4:00` | tracks of 3 to 4 minutes |
 | `length:<90s` | tracks shorter than a minute and a half |
@@ -59,13 +57,11 @@ Field names are in English, whatever the language Dismas is in, and their case d
 | `channels:>2` | surround sound |
 | `bitrate:<192` | files below 192 kbps |
 
-The year is when a track was recorded, or else when it was first released, so `year:<1960` finds old recordings even when the album is a reissue from last year.
-
 Lengths take `s`, `min` and `h`, as in `90s`, `5min` and `1h30min`, or minutes and seconds, as in `3:30`. Not `m`, which means months in dates: `length:5m` is a mistake.
 
 ## Dates
 
-These fields take dates: `recorded:` (when it was recorded), `original:` (when it was first released), `released:` (when this release came out), `added:` (when it was added to the library), `played:` (when you last listened to it) and `favorited:` (when you marked it with the heart). A date is a year, a month or a day.
+These fields take dates: `recorded:` (when it was recorded), `original:` (when it was first released), `released:` (when this release came out), `added:` (when it was added to the library), `played:` (when you last listened to it) and `favorited:` (when you marked it with the heart). You can write a date as a whole year (`2026`), a month (`2026-10`) or a single day (`2026-10-31`), and the search finds everything within it.
 
 | Search | Finds |
 |---|---|
@@ -83,6 +79,34 @@ A date can also count back from now, in days (`d`), weeks (`w`), months (`m`) or
 | `released:-1y` | releases from the last year |
 | `added:<-1y` | tracks added more than a year ago |
 | `played:-30d..-7d` | tracks last heard between 30 and 7 days ago |
+
+## The year: `year:`
+
+`year:` takes a date too, but it looks at the best date a track's tags have: when it was recorded, or else when it was first released, or else the date of the release. So `year:<1960` finds old recordings even when the album is a reissue from last year, while `released:` finds the reissue by its own date.
+
+| Search | Finds |
+|---|---|
+| `year:1977` | tracks from 1977 |
+| `year:1970..1979` | the seventies: a range includes both ends |
+| `year:<1960` | before 1960; `<=`, `>` and `>=` work too |
+| `year:2000..` | 2000 and later; `year:..1999` is 1999 and earlier |
+| `year:1965-03` | March 1965, and tracks dated only 1965, which might be from March |
+| `year:1965-03-12` | that day, and tracks dated only March 1965 or only 1965, which might be from it |
+
+A recording made over several sessions, which the tags give as `1959-11-02/1960-02-20`, is found in each year and month it spans. `year:` always looks at the same date, whichever way the albums are sorted, so a search keeps finding the same tracks.
+
+### Which tags the dates come from
+
+Taggers don't all write dates the same way, so each field reads the tags a date can be in. A track that has none of them doesn't match: `recorded:` never falls back to another date.
+
+| Field | Reads |
+|---|---|
+| `recorded:` | RECORDINGDATE, which the [Work Hierarchy](https://github.com/dachshund7/work-hierarchy) plugin for Picard writes from MusicBrainz |
+| `original:` | ORIGINALDATE or ORIGINALYEAR (TDOR or TORY in MP3 files), or the names other programs give it: ORIGINAL RELEASE DATE (foobar2000), ORIGYEAR (MusicBee, Mp3tag), ORIGINAL YEAR (Jaikoz, SongKong) and ORIGINALRELEASEDATE |
+| `released:` | RELEASEDATE (TDRL), which few taggers write, or else the Date tag: DATE, TDRC or TYER in MP3 files, ©day in M4A files. Most taggers put the date of the release there, but some people put the year the music first came out |
+| `year:` | the date `recorded:` reads, or else `original:`'s, or else the Date tag, or else RELEASEDATE |
+
+The album and playlist sorts use the same dates: **Released** sorts by the date `released:` reads, **Original Release** by the date `original:` reads, and **Recorded** by the date `year:` looks at, which is `recorded:`'s where a track has one. Where a track lacks its own date, a sort goes on to the others, so that every sort works in a library with only the Date tag; a search doesn't, except `year:`, so `year:` is the search that finds what **Recorded** sorts by.
 
 ## Leaving out, OR, and parentheses
 
@@ -190,14 +214,15 @@ A search with a mistake finds nothing, and a line under the search box says what
 
 | Search | What the line says |
 |---|---|
-| `year:abc` | year: takes a number, e.g. year:1965 or year:1960..1969 |
+| `track:abc` | track: takes a number, e.g. track:1..3 |
+| `year:abc` | year: takes a date, e.g. year:2026-10 or year:-30d for the last 30 days |
 | `length:5m` | length: takes a length, e.g. length:3:30 or length:>10min |
 | `year:1990..1980 rock` | A range goes from the smaller value to the larger one |
 | `is:loved` | is:loved isn't known; is: takes favorite, favorite-album, … |
 
 A word before a colon that isn't the name of a field is looked for as text, so `Re: Bach` works. When it's close to a field's name, as in `composr:bach`, the line asks whether you meant `composer:`.
 
-Something unfinished at the end of the search, such as `composer:` or `beatles OR`, is ignored while you type. A range at the end that goes the wrong way isn't a mistake either: `year:1990..1` is read as `year:1990..`, as it's on its way to `year:1990..1999`. That's why the range in the table above is followed by another word.
+Something unfinished at the end of the search, such as `composer:`, `beatles OR` or the date in `year:19`, is ignored while you type. A range at the end that goes the wrong way isn't a mistake either: `year:1990..1` is read as `year:1990..`, as it's on its way to `year:1990..1999`. That's why the range in the table above is followed by another word.
 
 ## In short
 
@@ -248,12 +273,12 @@ The fields:
 | `format` | the file format, such as FLAC |
 | `mbid` | a MusicBrainz ID |
 | `path` | the folders and the file, from the start of a name, or of the whole path |
-| `year` | the year it was recorded, or else first released |
+| `year` | when it was recorded, or else first released, or else released: a year, a month or a day |
 | `disc` | the disc number |
 | `track` | the track number |
 | `recorded` | when it was recorded |
 | `original` | when it was first released |
-| `released` | when this release came out |
+| `released` | when this release came out: RELEASEDATE, or else the Date tag |
 | `length` | how long it is, such as >10min or 3:00..5:00 |
 | `samplerate` | the sample rate, in Hz |
 | `bitdepth` | the bit depth |
