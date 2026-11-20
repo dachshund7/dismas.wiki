@@ -5,7 +5,7 @@ Dismas has two searches, and both understand the same syntax:
 
 Ctrl+F goes to the search of the part of the window you're in. Typing words is enough for most searches. This page shows what else you can type. Dismas lists every field too: open the main menu and choose **Search Syntax**.
 
-> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words. A month or a day in `year:`, as in `year:1965-03`, comes with 2026.11.2.
+> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words. A month or a day in `year:`, as in `year:1965-03`, comes with 2026.11.2. Looking for a quote inside a word, as in `12" version`, which earlier versions read as the start of a phrase, comes with the release after 2026.11.2.
 
 ## Plain words
 
@@ -14,6 +14,8 @@ Ctrl+F goes to the search of the part of the window you're in. Typing words is e
 | `abba arrival` | tracks with both words somewhere in their tags |
 | `bjork` | Björk. Case and accents don't matter, so `dvorak` finds Dvořák too |
 | `"dancing queen"` | the two words next to each other, in that order |
+| `12" version` | a quote inside a word is looked for as it is, so this finds the 12" versions of singles |
+| `"12\" version"` | a phrase with a quote in it: put a backslash before the quote |
 | `brahms karajan` | Brahms conducted by Karajan: words are looked for in every tag, not just the title, the artist and the album |
 | `cash -live` | Johnny Cash, leaving out the tracks with "live" in their tags |
 
@@ -230,6 +232,7 @@ Something unfinished at the end of the search, such as `composer:`, `beatles OR`
 |---|---|
 | `word` | the word is somewhere in the tags |
 | `"two words"` | the words next to each other |
+| `"a \"b\""` | a quote in a phrase, with a backslash before it; elsewhere in a word, a quote is text |
 | `-word`, `NOT word` | leaves out what it finds |
 | `a OR b` | either; words next to each other must all match |
 | `(a OR b) c` | parentheses group terms |
