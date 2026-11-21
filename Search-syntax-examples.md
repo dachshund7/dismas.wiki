@@ -5,7 +5,7 @@ Dismas has two searches, and both understand the same syntax:
 
 Ctrl+F goes to the search of the part of the window you're in. Typing words is enough for most searches. This page shows what else you can type. Dismas lists every field too: open the main menu and choose **Search Syntax**.
 
-> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words. A month or a day in `year:`, as in `year:1965-03`, comes with 2026.12.
+> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words. A month or a day in `year:`, as in `year:1965-03`, comes with 2026.11.2.
 
 ## Plain words
 
