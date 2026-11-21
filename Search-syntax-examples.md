@@ -3,9 +3,9 @@ Dismas has two searches, and both understand the same syntax:
 - the **album search**, at the top of the Albums and Works pages, which looks through the music folders;
 - the **playlist search**, in the playlist pane, which looks through the playlist that's open.
 
-Ctrl+F goes to the search of the part of the window you're in. Typing words is enough for most searches. This page shows what else you can type. Dismas lists every field too: open the main menu and choose **Search Syntax**.
+Ctrl+F goes to the search of the part of the window you're in. Typing words is enough for most searches. This page shows what else you can type. Dismas lists every field too: open the main menu and choose **Search Syntax**. The rules of [smart playlists](#smart-playlists) are written in the same syntax.
 
-> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words. A month or a day in `year:`, as in `year:1965-03`, comes with 2026.11.2. Looking for a quote inside a word, as in `12" version`, which earlier versions read as the start of a phrase, comes with the release after 2026.11.2.
+> **Which version:** the search syntax is new, and comes with 2026.11. Earlier versions only search for plain words. A month or a day in `year:`, as in `year:1965-03`, comes with 2026.11.2. Smart playlists of your own, and looking for a quote inside a word, as in `12" version`, which earlier versions read as the start of a phrase, come with the release after 2026.11.2.
 
 ## Plain words
 
@@ -226,6 +226,91 @@ A word before a colon that isn't the name of a field is looked for as text, so `
 
 Something unfinished at the end of the search, such as `composer:`, `beatles OR` or the date in `year:19`, is ignored while you type. A range at the end that goes the wrong way isn't a mistake either: `year:1990..1` is read as `year:1990..`, as it's on its way to `year:1990..1999`. That's why the range in the table above is followed by another word.
 
+## Smart playlists
+
+A smart playlist of your own has a name and a rule. The rule is a search of the library, and it can end with words that choose which of the tracks found it plays, and in what order: `sort:`, `pick:`, `limit:` and `by:`. A search box ignores them.
+
+To make one, press the **+** button by the smart playlists on the Playlists page. **Save Search as Smart Playlist…**, in the menu of the Albums and Works pages, starts one from what the page shows, and **Edit a Copy…**, in the menu of Recently Played and Not Heard Lately, starts one from their rule. While you type a rule, the editor says what it finds, such as "20 of 143 albums · 21 hours", and **Examples** has rules to start from.
+
+A smart playlist picks its tracks each time you open it or play it. **Play** puts them in place of the queue. Then, unless the rule has a `limit:`, the queue takes in the new tracks that come into the library and that the rule picks, such as an album you rip, until you play something else or choose **Stop Adding New Tracks** in the menu of the Queue's row.
+
+| Rule | Plays |
+|---|---|
+| `is:favorite sort:-favorited by:track` | the tracks marked with the heart, the last marked first |
+| `added:-1m sort:-added by:whole-album` | the albums added in the last month, the newest first |
+| `-has:played by:album` | the tracks you've never played, album by album |
+| `plays:0 added:-1y sort:added by:album` | what you haven't played yet of the tracks added in the last year, in the order the albums came in |
+| `genre:rock sort:artist pick:-plays limit:50 by:track` | the 50 rock tracks you've played the most, in the order of their artists |
+| `composer:bach pick:shuffle limit:2h by:whole-work` | two hours of Bach's works, each whole and in order, picked as the shuffle picks, so more likely ones you haven't heard lately |
+| `pick:played limit:2h by:whole-work` | two hours of the works you heard longest ago |
+| `is:favorite-work sort:random by:whole-work` | the works marked with the heart, each whole, in any order |
+| `catalogue:bwv1046..1051 sort:recorded by:whole-work` | each recording of the Brandenburg Concertos that you have, the oldest first |
+| `pick:shuffle limit:1 by:whole-album` | an album, picked again each time you open the smart playlist |
+
+Two of the built-in smart playlists have rules too, which **Edit a Copy…** starts from:
+
+| Smart playlist | Its rule |
+|---|---|
+| Recently Played | `has:played sort:played pick:-played limit:100 by:track`: the 100 tracks heard last, in the order you heard them |
+| Not Heard Lately | `plays:3.. played:<-61d pick:-plays,played limit:100 by:track`: of the tracks played 3 times or more but not in the last 61 days, the 100 played the most, and of those played as often, the one heard longest ago first |
+
+Most Played counts the plays of the last six months, which a rule can't, so it has no rule.
+
+### What goes together: `by:`
+
+| Rule | Takes as one |
+|---|---|
+| `by:work` | the matching tracks of a recording of a work, together and in order, and each other track on its own. A rule without `by:` takes this |
+| `by:album` | the matching tracks of an album |
+| `by:track` | each matching track on its own |
+| `by:whole-album` | each album with a matching track, with all its tracks, as the Albums page plays it |
+| `by:whole-work` | each recording of a work with a matching track, with all its tracks, as the Works page plays it |
+
+`sort:`, `pick:` and `limit:` move what `by:` takes as one, so its tracks stay together and in order. In a library without works, `by:work` and `by:whole-work` take each track on its own.
+
+A whole album or work is taken when any of its tracks matches, as the Albums page shows an album. So `-played:-1y by:whole-work` gives each work with a movement you haven't heard in the last year, even if you heard its other movements last week.
+
+### The order: `sort:` and `pick:`
+
+`sort:` is the order the tracks play in, and `pick:` the order they're picked in for `limit:`, when it isn't the order they play in. Both take the same keys:
+
+| Key | Orders by |
+|---|---|
+| `album`, `artist`, `composer`, `title`, `file-name` | the names, as the playlist's Sort menu orders them. As the last key, `artist` puts each artist's albums in the order they were recorded |
+| `recorded` (or `year`), `original`, `released` | the album's date, as the sorts **Recorded**, **Original Release** and **Released** go by it, see [which tags the dates come from](#which-tags-the-dates-come-from) |
+| `added`, `played`, `favorited` | when it was added, last heard, or marked with the heart |
+| `plays`, `length`, `track`, `disc`, `bitrate`, `samplerate`, `bitdepth`, `channels` | the number |
+| `shuffle` | the shuffle's order, which goes by what you've heard |
+| `random` | any order |
+
+- `-` before a key runs it the other way: `sort:-added` is the newest first. A key after a comma orders what the keys before it leave tied: `sort:-added,album`.
+- `shuffle` and `random` go last, and without `-`.
+- With only one of `sort:` and `pick:`, the other goes by the same keys. With neither, the tracks play in album order. So `pick:-plays limit:50 by:track` plays the 50 tracks played the most, the most played first, and `sort:album pick:-plays limit:50 by:track` plays the same tracks in album order.
+- A key orders what `by:` takes as one, not the tracks inside it: with `by:album`, `sort:-added` puts the album added last first, and each album's tracks stay in order. The album order settles what's still tied, and always runs forward.
+- What has no value for a key goes last, whichever way the key runs: with `pick:played`, the tracks you've never played come after all the others.
+- When `by:` takes several tracks as one, `plays` goes by the most played of them, `played` and `favorited` by the latest, `added` by the earliest, `length` by them all together, the dates by their album, and the other keys by the first track.
+
+### How much: `limit:`
+
+- `limit:20` takes 20 of what `by:` takes as one: 20 albums with `by:album`, 20 tracks with `by:track`.
+- `limit:2h` takes two hours of them. It takes lengths as `length:` does, such as `90min` or `1h30min`. It goes through them in the order of `pick:`, and passes over one that would go past the limit, so a shorter one after it can still be taken. When none fits, the first comes alone.
+- While a rule with a limit plays, the queue doesn't take in new tracks, as each would have to push out another.
+
+### How a rule differs from a search
+
+A rule is read more strictly than a search, so that it keeps meaning what it meant when you saved it. The editor doesn't save a rule with a mistake, and the line under the rule says what's wrong:
+
+| Rule | What the line says |
+|---|---|
+| `composer:` | This isn't finished. A search ignores it while you type, but a rule would keep it |
+| `re: bach` | re: isn't a field. Put a word with a colon in quotes, as in `"re:" bach` |
+| `composr:bach` | composr: isn't a field. A search looks for it as text and asks whether you meant `composer:` |
+| `title:what?` | Put a value with “?” in quotes, as in `title:"what?"`. The same goes for `*`, `@`, `[` and `]` |
+| `12" version` | Quotes go around a phrase… In a rule, a quote is written in a phrase, after a backslash: `"12\" version"` |
+| `is:missing` | is:missing finds the queue's tracks whose files are gone, and a smart playlist only finds tracks in the library |
+| `sort:shuffle,album` | sort: and pick: take … random and shuffle only go last, without “-” |
+| `by:albums` | by: takes work, album, track, whole-work or whole-album |
+
 ## In short
 
 | Syntax | Meaning |
@@ -244,6 +329,15 @@ Something unfinished at the end of the search, such as `composer:`, `beatles OR`
 | `field:(a OR b)` | the field applies to each word in the parentheses |
 | `has:field` | the track has a value for the field |
 | `is:flag` | the track has the flag |
+
+In the rule of a smart playlist:
+
+| Syntax | Meaning |
+|---|---|
+| `sort:key`, `sort:-key,key` | the order the tracks play in |
+| `pick:key` | the order they're picked in for `limit:` |
+| `limit:20`, `limit:2h` | at most 20 of what `by:` takes as one, or two hours of them |
+| `by:unit` | what goes together: `work`, `album`, `track`, `whole-work` or `whole-album` |
 
 The fields:
 
