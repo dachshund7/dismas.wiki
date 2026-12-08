@@ -1,4 +1,4 @@
-Dismas only reads tags, so what it can show depends on how your music was tagged. Any tagger will do, but [MusicBrainz Picard](https://picard.musicbrainz.org) writes nearly everything Dismas uses, such as the composers, conductors, soloists and works. This page lists the settings that matter, by the names they have in Picard 3. They're under **Options → Options… → Metadata**, except for the plugin.
+Dismas only reads tags, so what it can show depends on how your music was tagged. Any tagger will do, but [MusicBrainz Picard](https://picard.musicbrainz.org) writes nearly everything Dismas uses, such as the composers, conductors, soloists and works. The settings that matter are below, by the names they have in Picard 3; all but the plugin are under **Options → Options… → Metadata**.
 
 > **The one to check first:** turn on **Use track relationships**. It's off by default, and most of what's below depends on it.
 
@@ -6,14 +6,14 @@ Dismas only reads tags, so what it can show depends on how your music was tagged
 
 | Setting | Picard's default | Use | What it gives you in Dismas |
 |---|---|---|---|
-| **Use track relationships** | Off | On | The composers, lyricists, arrangers, conductors, performers and work of each track. Without it most tracks have none of these, so the Composers and Performers lists, the Works page and searches such as `conductor:` have little to show |
+| **Use track relationships** | Off | On | The composers, lyricists, arrangers, conductors, performers and work of each track. Without it most tracks have none of these, so the **Composers** and **Performers** lists, the **Works** page and searches such as `conductor:` have little to show |
 | **Use release relationships** | On | On | The credits that MusicBrainz gives a whole release rather than each recording |
 | **Use standardized instrument credits** | On | On | The same name for an instrument on every album, so `role:piano` finds every pianist, whatever a release calls the instrument |
 | **Use standardized vocal credits** | On | On | The same for voices, such as soprano vocals |
 
 ## Composer names in Latin letters
 
-MusicBrainz names some composers in the script of their language, such as Валентин Сильвестров or Пётр Ильич Чайковский, and Picard writes those names unless it translates them. Dismas doesn't translate or merge names, so a composer tagged in two scripts shows up twice in the Composers list.
+MusicBrainz names some composers in the script of their language, such as Валентин Сильвестров or Пётр Ильич Чайковский, and Picard writes those names unless it translates them. Dismas doesn't translate or merge names, so a composer tagged in two scripts shows up twice in the **Composers** list.
 
 To have them in Latin letters, use the **Translations** group on the Metadata page:
 
@@ -43,12 +43,12 @@ Picard warns that the plugin is unregistered, as it isn't in Picard's plugin reg
 | Recording dates | Albums and recordings go by the year they were recorded, rather than the year of a reissue |
 | Other names of a work | `work:trout` finds Schubert's "Forellenquintett" |
 | The kind of work | `form:cantata` |
-| Arrangements | The Works page marks them, and `is:arrangement` finds them |
+| Arrangements | The **Works** page marks them, and `is:arrangement` finds them |
 | Keys | `key:"b minor"`, and a plain search for `"b minor"`, find Bach's "Messe h-Moll": the keys are in English, whatever the titles call them |
-| When works were composed | `composed:1720..1730`, and the Works page shows the years beside each work, and can sort a composer's works by them |
+| When works were composed | `composed:1720..1730`, and the **Works** page shows the years beside each work, and can sort a composer's works by them |
 | Writers | A work's writers, credited with the words and the music together, count as its composers, so a song or a show credited to its writer is listed under the writer |
-| The arrangers of each work | Track Info names the orchestrator of a suite on each of its movements, and `arranger:` finds them, even where Picard's Arranger tag leaves them out |
-| Sections of a work without movements | Each track of Liszt's Sonata in B minor, which MusicBrainz doesn't divide into movements, is a movement of the sonata, named after the section its title gives, and the Works page lists the recording with the sonata's others, rather than apart from them |
+| The arrangers of each work | **Track Information** names the orchestrator of a suite on each of its movements, and `arranger:` finds them, even where Picard's Arranger tag leaves them out |
+| Sections of a work without movements | Each track of Liszt's Sonata in B minor, which MusicBrainz doesn't divide into movements, is a movement of the sonata, named after the section its title gives, and the **Works** page lists the recording with the sonata's others, rather than apart from them |
 
 The last five need version 0.7 of the plugin, and Dismas 2026.12. For more ways to search by these tags, see [Classical music](Search-syntax-examples#classical-music).
 
@@ -58,4 +58,4 @@ Dismas reads the plugin's tags from FLAC, Ogg, Opus, MP3, M4A, AIFF, WAV, Monkey
 
 A setting, or a new version of the plugin, only applies to what Picard loads from then on, not to the files you've already tagged. To update those, load the albums in Picard, select them, choose **Refresh** (Ctrl+R) and then **Save**.
 
-Dismas never writes to your files, so this is always done in Picard. Dismas then sees the changed files by itself, or you can press F5 to scan the music folders. If Picard also renames or moves files as it saves them, Dismas 2026.12 follows them automatically in your playlists, play history and favorites; see [Missing tracks and moved files](Playlists#missing-tracks-and-moved-files).
+Dismas never writes to your files, so this is always done in Picard. Dismas then sees the changed files by itself, or you can press F5 to scan the music folders. If Picard also renames or moves files as it saves them, they keep their places in your playlists, their plays and their favorites, on the filesystems that [Renamed or moved files](Playlists#renamed-or-moved-files) lists.
