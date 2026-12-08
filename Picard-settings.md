@@ -44,11 +44,18 @@ Picard warns that the plugin is unregistered, as it isn't in Picard's plugin reg
 | Other names of a work | `work:trout` finds Schubert's "Forellenquintett" |
 | The kind of work | `form:cantata` |
 | Arrangements | The Works page marks them, and `is:arrangement` finds them |
+| Keys | `key:"b minor"`, and a plain search for `"b minor"`, find Bach's "Messe h-Moll": the keys are in English, whatever the titles call them |
+| When works were composed | `composed:1720..1730`, and the Works page shows the years beside each work, and can sort a composer's works by them |
+| Writers | A work's writers, credited with the words and the music together, count as its composers, so a song or a show credited to its writer is listed under the writer |
+| The arrangers of each work | Track Info names the orchestrator of a suite on each of its movements, and `arranger:` finds them, even where Picard's Arranger tag leaves them out |
+| Sections of a work without movements | Each track of Liszt's Sonata in B minor, which MusicBrainz doesn't divide into movements, is a movement of the sonata, named after the section its title gives, and the Works page lists the recording with the sonata's others, rather than apart from them |
+
+The last five need version 0.7 of the plugin, and the release of Dismas after 2026.11.2.
 
 Dismas reads the plugin's tags from FLAC, Ogg, Opus, MP3, M4A, AIFF, WAV, Monkey's Audio, WavPack and Musepack files.
 
-## After changing a setting
+## After changing a setting or updating the plugin
 
-A setting only applies to what Picard loads from then on, not to the files you've already tagged. To update those, load the albums in Picard, select them, choose **Refresh** (Ctrl+R) and then **Save**.
+A setting, or a new version of the plugin, only applies to what Picard loads from then on, not to the files you've already tagged. To update those, load the albums in Picard, select them, choose **Refresh** (Ctrl+R) and then **Save**.
 
 Dismas never writes to your files, so this is always done in Picard. Dismas then sees the changed files by itself, or you can press F5 to scan the music folders.
