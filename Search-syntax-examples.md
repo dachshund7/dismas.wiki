@@ -178,13 +178,13 @@ Many of these need the tags that Picard writes from MusicBrainz, with the [setti
 
 | Search | Finds |
 |---|---|
-| `catalogue:bwv1047` | Bach's Brandenburg Concerto No. 2. Spaces and dots don't matter, so `catalogue:"BWV 1047"` is the same |
-| `catalogue:bwv1046..1051` | all six Brandenburg Concertos |
-| `catalogue:bwv` | every work with a BWV number |
-| `composer:beethoven catalogue:op27` | both sonatas of Beethoven's op. 27, no. 1 and no. 2 |
-| `catalogue:k525` | Mozart's Eine kleine Nachtmusik; `catalogue:kv525` is the same |
-| `catalogue:zwv` | the works of Jan Dismas Zelenka, whom Dismas is named after |
-| `catalogue:twv55:d` | Telemann's overture-suites in D: the letter after the colon is the key, as in TWV 55:D15 |
+| `catalog:bwv1047` | Bach's Brandenburg Concerto No. 2. Spaces and dots don't matter, so `catalog:"BWV 1047"` is the same |
+| `catalog:bwv1046..1051` | all six Brandenburg Concertos |
+| `catalog:bwv` | every work with a BWV number |
+| `composer:beethoven catalog:op27` | both sonatas of Beethoven's op. 27, no. 1 and no. 2 |
+| `catalog:k525` | Mozart's Eine kleine Nachtmusik; `catalog:kv525` is the same |
+| `catalog:zwv` | the works of Jan Dismas Zelenka, whom Dismas is named after |
+| `catalog:twv55:d` | Telemann's overture-suites in D: the letter after the colon is the key, as in TWV 55:D15 |
 | `form:cantata` | cantatas; also `form:symphony`, `form:opera` and other kinds of work |
 | `key:"b minor"` | works in B minor, and movements in it. The keys are in English, whatever the titles call them, so this finds Bach's "Messe h-Moll", and so does a plain search for `"b minor"` |
 | `composed:1720..1730` | works composed in the 1720s, as MusicBrainz dates them. A work composed from 1726 to 1731 is found in each of those years |
@@ -201,7 +201,7 @@ Many of these need the tags that Picard writes from MusicBrainz, with the [setti
 | `arranger:ravel` | Ravel's arrangements, such as his orchestration of Pictures at an Exhibition. With version 0.7 of the plugin, the arranger of a whole work is found on each of its movements, even where Picard's Arranger tag leaves them out |
 | `composer:beethoven recorded:<1960` | recordings of Beethoven made before 1960 |
 
-`catalogue:` knows these catalogs: anh, b, bb, buxwv, bwv, cw, d, fp, fwv, gwv, h, hob, hwv, jw, k (or kv), l, lwv, m, mwv, op, rv, s, sv, swv, sz, trv, twv, w, wab, wd, woo, wq, wwv, z and zwv. It reads the numbers from the names of the works and the titles of the tracks, where MusicBrainz keeps them. A catalog number also works as a plain word: `bwv1047`.
+`catalog:` knows these catalogs: anh, b, bb, buxwv, bwv, cw, d, fp, fwv, gwv, h, hob, hwv, jw, k (or kv), l, lwv, m, mwv, op, rv, s, sv, swv, sz, trv, twv, w, wab, wd, woo, wq, wwv, z and zwv. It reads the numbers from the names of the works and the titles of the tracks, where MusicBrainz keeps them. A catalog number also works as a plain word: `bwv1047`. Up to 2026.12, `catalog:` was called `catalogue:`, a name it still takes.
 
 ## Folders: `path:`
 
@@ -289,7 +289,7 @@ The fields:
 | `form` | the kind of work, such as cantata or symphony |
 | `key` | the key of the work or its movement, such as B minor |
 | `composed` | when the work was composed, if MusicBrainz says |
-| `catalogue` | a catalog number of the work, such as bwv1047, or a range: bwv1046..1051 |
+| `catalog` | a catalog number of the work, such as bwv1047, or a range: bwv1046..1051 |
 | `genre` | the genre |
 | `grouping` | the grouping |
 | `label` | the record label |

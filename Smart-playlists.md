@@ -34,7 +34,7 @@ The menu of a smart playlist of your own, on the **Playlists** page, has:
 | `composer:bach pick:shuffle limit:2h by:whole-work` | two hours of Bach, each work whole and in order, picked as the shuffle picks, so more likely what you haven't heard lately |
 | `has:work pick:played limit:2h by:whole-work` | two hours of the works you heard longest ago |
 | `is:favorite-work sort:random by:whole-work` | the works marked with the heart, each whole, in any order |
-| `catalogue:bwv1046..1051 sort:recorded by:whole-work` | each recording of the Brandenburg Concertos that you have, the oldest first |
+| `catalog:bwv1046..1051 sort:recorded by:whole-work` | each recording of the Brandenburg Concertos that you have, the oldest first |
 | `pick:shuffle limit:1 by:whole-album` | an album, picked again each time you open the smart playlist. It takes the place of **Play a Random Album**, which the menu of the **Albums** page had before 2026.12 |
 | `has:work pick:shuffle per:composer limit:2h by:whole-work` | two hours of works, each by another composer, picked as the shuffle picks |
 
@@ -162,6 +162,8 @@ A rule is read more strictly than a search, so that it keeps meaning what it mea
 ## Where rules are kept
 
 Each smart playlist of your own is a `.rule` file, of JSON, beside your saved playlists, in `~/.local/share/dismas/playlists/`, or in `~/.var/app/io.github.dachshund7.Dismas/data/dismas/playlists/` for the Flatpak. Saved playlists and smart playlists share their names: no two can have the same one.
+
+A rule saved with `catalogue:`, the name of `catalog:` up to 2026.12, keeps it until you change the rule. Dismas 2026.12 can't use a rule saved with `catalog:`: it lists it as made by a newer version, and leaves its file as it is.
 
 ## In short
 
