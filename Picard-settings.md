@@ -50,7 +50,7 @@ Picard warns that the plugin is unregistered, as it isn't in Picard's plugin reg
 | The arrangers of each work | Track Info names the orchestrator of a suite on each of its movements, and `arranger:` finds them, even where Picard's Arranger tag leaves them out |
 | Sections of a work without movements | Each track of Liszt's Sonata in B minor, which MusicBrainz doesn't divide into movements, is a movement of the sonata, named after the section its title gives, and the Works page lists the recording with the sonata's others, rather than apart from them |
 
-The last five need version 0.7 of the plugin, and the release of Dismas after 2026.11.2.
+The last five need version 0.7 of the plugin, and Dismas 2026.12. For more ways to search by these tags, see [Classical music](Search-syntax-examples#classical-music).
 
 Dismas reads the plugin's tags from FLAC, Ogg, Opus, MP3, M4A, AIFF, WAV, Monkey's Audio, WavPack and Musepack files.
 
@@ -58,4 +58,4 @@ Dismas reads the plugin's tags from FLAC, Ogg, Opus, MP3, M4A, AIFF, WAV, Monkey
 
 A setting, or a new version of the plugin, only applies to what Picard loads from then on, not to the files you've already tagged. To update those, load the albums in Picard, select them, choose **Refresh** (Ctrl+R) and then **Save**.
 
-Dismas never writes to your files, so this is always done in Picard. Dismas then sees the changed files by itself, or you can press F5 to scan the music folders.
+Dismas never writes to your files, so this is always done in Picard. Dismas then sees the changed files by itself, or you can press F5 to scan the music folders. If Picard also renames or moves files as it saves them, Dismas 2026.12 follows them automatically in your playlists, play history and favorites; see [Missing tracks and moved files](Playlists#missing-tracks-and-moved-files).
