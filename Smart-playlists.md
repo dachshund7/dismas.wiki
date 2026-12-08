@@ -2,18 +2,6 @@ A smart playlist picks its tracks from your library by a rule, each time you ope
 
 > **Which version:** **Recently Played**, **Most Played** and **Not Heard Lately** came with 2026.11, and smart playlists of your own with 2026.12. [CHANGES.md](https://github.com/dachshund7/dismas/blob/main/CHANGES.md) says what each release added to them.
 
-- [Making and editing one](#making-and-editing-one)
-- [Examples](#examples)
-- [The built-in smart playlists](#the-built-in-smart-playlists)
-- [How the queue follows a smart playlist](#how-the-queue-follows-a-smart-playlist)
-- [What goes together: `by:`](#what-goes-together-by)
-- [The order: `sort:` and `pick:`](#the-order-sort-and-pick)
-- [How many of each: `per:`](#how-many-of-each-per)
-- [How much: `limit:`](#how-much-limit)
-- [How a rule differs from a search](#how-a-rule-differs-from-a-search)
-- [Where rules are kept](#where-rules-are-kept)
-- [In short](#in-short)
-
 ## Making and editing one
 
 A smart playlist of your own starts from one of these:

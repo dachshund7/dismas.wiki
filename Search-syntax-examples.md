@@ -7,20 +7,6 @@ Ctrl+F goes to the search of the part of the window you're in. Typing words is e
 
 > **Which version:** the search syntax came with 2026.11; earlier versions only search for plain words. [CHANGES.md](https://github.com/dachshund7/dismas/blob/main/CHANGES.md) says what each release added to it.
 
-- [Plain words](#plain-words)
-- [Looking in one field](#looking-in-one-field)
-- [Numbers, lengths and ranges](#numbers-lengths-and-ranges)
-- [Dates](#dates) and [The year: `year:`](#the-year-year)
-- [Leaving out, OR, and parentheses](#leaving-out-or-and-parentheses)
-- [Whether a track has a value: `has:`](#whether-a-track-has-a-value-has) and [Flags: `is:`](#flags-is)
-- [What you've listened to](#what-youve-listened-to)
-- [Classical music](#classical-music)
-- [Folders: `path:`](#folders-path)
-- [What the album search shows](#what-the-album-search-shows)
-- [When a search has a mistake](#when-a-search-has-a-mistake)
-- [Smart playlists](#smart-playlists)
-- [In short](#in-short)
-
 ## Plain words
 
 | Search | Finds |

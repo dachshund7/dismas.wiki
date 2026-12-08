@@ -1,10 +1,5 @@
 Dismas keeps its playlists in `~/.local/share/dismas`, or in `~/.var/app/io.github.dachshund7.Dismas/data/dismas` for the Flatpak. It writes to your music folders only when you export a playlist there, or keep a copy of one there.
 
-- [Exporting playlists](#exporting-playlists)
-- [Keeping copies up to date](#keeping-copies-up-to-date)
-- [Importing playlists](#importing-playlists)
-- [Missing tracks and moved files](#missing-tracks-and-moved-files)
-
 ## Exporting playlists
 
 **Export…**, in the menu of a playlist or a [smart playlist](Smart-playlists) on the **Playlists** page, writes an M3U8 file with an `#EXTINF` line for each track, giving its length, artist and title, so that other players can show the tracks' names even for files they can't find.
