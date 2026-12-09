@@ -52,7 +52,7 @@ Picard warns that the plugin is unregistered, as it isn't in Picard's plugin reg
 
 The last five need version 0.7 of the plugin, and Dismas 2026.12. For more ways to search by these tags, see [Classical music](Search-syntax-examples#classical-music).
 
-Dismas reads the plugin's tags from FLAC, Ogg, Opus, MP3, M4A, AIFF, WAV, Monkey's Audio, WavPack and Musepack files, and, from the release after 2026.12 on, DSF and DSDIFF files.
+Dismas reads the plugin's tags from FLAC, Ogg, Opus, MP3, M4A, AIFF, WAV, Monkey's Audio, WavPack and Musepack files, and, from 2026.12.1 on, DSF and DSDIFF files.
 
 ## After changing a setting or updating the plugin
 
